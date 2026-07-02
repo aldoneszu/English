@@ -1,0 +1,193 @@
+/* =========================================================
+   LESSON — صفحة عرض الدرس (كلمات + نطق + تمارين)
+   ========================================================= */
+
+.lesson-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  position: relative;
+  z-index: 1;
+}
+
+.lesson-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.lesson-topbar .exit-btn {
+  font-size: 1.3rem;
+  color: var(--sand-500);
+}
+.lesson-topbar .exit-btn:hover { color: var(--coral-400); }
+
+.lesson-progress-track {
+  flex: 1;
+  height: 10px;
+  background: var(--panel-700);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.lesson-progress-track .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal-400), var(--gold-500));
+  border-radius: var(--radius-pill);
+  transition: width var(--duration-slow) var(--ease-standard);
+  width: 0%;
+}
+
+.lesson-hearts {
+  display: flex;
+  gap: 4px;
+  font-size: 1.1rem;
+  color: var(--coral-500);
+}
+
+/* ---------- شرح الدرس ---------- */
+.lesson-intro {
+  padding: var(--space-5);
+}
+.lesson-intro h2 { font-size: var(--text-h2); margin-bottom: var(--space-3); }
+.lesson-intro .explanation { color: var(--sand-300); line-height: 1.9; margin-bottom: var(--space-4); }
+.lesson-intro .example-line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--panel-600);
+}
+.lesson-intro .example-line .en { font-family: var(--font-mono); color: var(--teal-300); }
+.lesson-intro .example-line .ar { color: var(--sand-500); font-size: var(--text-small); }
+
+/* ---------- بطاقة الكلمة ---------- */
+.word-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.word-counter {
+  font-family: var(--font-mono);
+  color: var(--sand-500);
+  font-size: var(--text-small);
+}
+
+.word-card {
+  width: 100%;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.word-card .pos-tag {
+  font-size: var(--text-micro);
+  color: var(--gold-400);
+  background: rgba(212,162,76,0.12);
+  border: 1px solid rgba(212,162,76,0.3);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.word-card .english-word {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--sand-100);
+}
+
+.word-card .ipa { font-family: var(--font-mono); color: var(--sand-500); font-size: var(--text-small); }
+
+.word-card .pronounce-btn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--panel-700);
+  border: 1px solid var(--panel-600);
+  font-size: 1.4rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+.word-card .pronounce-btn:hover { background: var(--teal-400); color: var(--ink-950); border-color: var(--teal-400); }
+.word-card .pronounce-btn.playing { animation: pulse-node 0.9s ease-in-out infinite; }
+
+.word-card .pronunciation-ar {
+  font-size: var(--text-body);
+  color: var(--teal-300);
+  font-weight: 700;
+}
+
+.word-card .meaning-ar {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold-300);
+}
+
+.word-card .example-box {
+  width: 100%;
+  background: var(--ink-900);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: right;
+}
+.word-card .example-box .en { font-family: var(--font-mono); color: var(--sand-100); margin-bottom: 4px; }
+.word-card .example-box .ar { color: var(--sand-500); font-size: var(--text-small); }
+
+.word-card .usage-notes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  text-align: right;
+}
+.word-card .usage-notes .box { font-size: var(--text-micro); padding: var(--space-3); border-radius: var(--radius-sm); }
+.word-card .usage-notes .when { background: rgba(69,208,184,0.08); border: 1px solid rgba(69,208,184,0.2); color: var(--teal-300); }
+.word-card .usage-notes .avoid { background: rgba(232,96,76,0.08); border: 1px solid rgba(232,96,76,0.2); color: var(--coral-400); }
+
+.word-card .syn-ant {
+  display: flex;
+  gap: var(--space-4);
+  font-size: var(--text-small);
+  color: var(--sand-500);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.word-card .syn-ant b { color: var(--sand-300); }
+
+/* ---------- أزرار المراجعة الذكية ---------- */
+.review-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  width: 100%;
+}
+.review-actions .btn-dont-know { background: rgba(232,96,76,0.12); border: 1px solid var(--coral-500); color: var(--coral-400); }
+.review-actions .btn-know { background: rgba(69,208,184,0.12); border: 1px solid var(--teal-400); color: var(--teal-300); }
+.review-actions button { padding: 14px; border-radius: var(--radius-md); font-weight: 700; }
+
+/* ---------- شاشة النهاية ---------- */
+.lesson-complete {
+  text-align: center;
+  padding: var(--space-7) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+.lesson-complete .emoji { font-size: 4rem; }
+.lesson-complete .xp-earned {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .word-card .usage-notes { grid-template-columns: 1fr; }
+  .word-card .english-word { font-size: 1.9rem; }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>English Path — من الصفر حتى الاحتراف</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/auth.css" />
+</head>
+<body data-page="auth">
+
+  <div class="auth-shell">
+
+    <!-- ============ الجانب البصري: مسار المستويات ============ -->
+    <section class="auth-showcase">
+      <div class="showcase-heading">
+        <span class="eyebrow">FROM ZERO TO NATIVE</span>
+        <h1>ابدأ من الصفر... وصولًا لتفكيرك بالإنجليزية.</h1>
+        <p>منهج متكامل مبني على أفضل أساليب اكتساب اللغة عالميًا، مصمم خصيصًا للمتحدث العربي، من Pre A1 حتى C2.</p>
+      </div>
+
+      <div class="level-path" id="level-path">
+        <div class="nodes">
+          <div class="level-node done"><div class="dot">✓</div><div class="label">Pre A1</div></div>
+          <div class="level-node done"><div class="dot">✓</div><div class="label">A1</div></div>
+          <div class="level-node current"><div class="dot">A2</div><div class="label">A2</div></div>
+          <div class="level-node"><div class="dot">B1</div><div class="label">B1</div></div>
+          <div class="level-node"><div class="dot">B2</div><div class="label">B2</div></div>
+          <div class="level-node"><div class="dot">C1</div><div class="label">C1</div></div>
+          <div class="level-node"><div class="dot">C2</div><div class="label">C2</div></div>
+        </div>
+      </div>
+
+      <div class="showcase-footnote">
+        <span class="live-dot"></span>
+        منصة تفاعلية بالكامل — تقدمك محفوظ لحظيًا في كل مكان.
+      </div>
+    </section>
+
+    <!-- ============ جانب النموذج ============ -->
+    <section class="auth-form-side">
+      <div class="auth-card glass-panel">
+
+        <div class="brand">
+          <div class="mark">EP</div>
+          <div class="name">English Path</div>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="active" data-target="login-form">تسجيل الدخول</button>
+          <button data-target="register-form">إنشاء حساب</button>
+        </div>
+
+        <!-- تسجيل الدخول -->
+        <form id="login-form" class="auth-form active" novalidate>
+          <div class="field">
+            <label for="login-email">البريد الإلكتروني</label>
+            <input type="email" id="login-email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="login-password">كلمة المرور</label>
+            <input type="password" id="login-password" required autocomplete="current-password" />
+            <a href="#" id="forgot-password-link" class="forgot-link">نسيت كلمة المرور؟</a>
+          </div>
+          <button type="submit" class="btn btn-primary">دخول</button>
+          <p class="switch-link">مستخدم جديد؟ <a href="#" data-target="register-form" class="switch-to-register">أنشئ حسابك الآن</a></p>
+        </form>
+
+        <!-- إنشاء حساب -->
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="field">
+            <label for="register-name">الاسم</label>
+            <input type="text" id="register-name" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="register-username">اسم المستخدم</label>
+            <input type="text" id="register-username" required autocomplete="username" placeholder="أحرف إنجليزية وأرقام فقط" />
+            <span class="error" id="username-error"></span>
+          </div>
+          <div class="field">
+            <label for="register-email">البريد الإلكتروني</label>
+            <input type="email" id="register-email" required autocomplete="email" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="register-password">كلمة المرور</label>
+              <input type="password" id="register-password" required autocomplete="new-password" />
+            </div>
+            <div class="field">
+              <label for="register-confirm">تأكيد كلمة المرور</label>
+              <input type="password" id="register-confirm" required autocomplete="new-password" />
+            </div>
+          </div>
+          <div class="password-strength" id="password-strength">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <button type="submit" class="btn btn-primary">إنشاء الحساب</button>
+          <p class="switch-link">لديك حساب بالفعل؟ <a href="#" data-target="login-form" class="switch-to-login">سجّل الدخول</a></p>
+        </form>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ مودال نسيان كلمة المرور ============ -->
+  <div class="modal-overlay" id="forgot-modal">
+    <div class="modal-box glass-panel">
+      <h3>إعادة تعيين كلمة المرور</h3>
+      <p>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</p>
+      <form id="forgot-form" novalidate>
+        <div class="field">
+          <label for="forgot-email">البريد الإلكتروني</label>
+          <input type="email" id="forgot-email" required />
+        </div>
+        <div class="modal-actions" style="margin-top: 16px;">
+          <button type="button" id="forgot-cancel" class="btn btn-ghost">إلغاء</button>
+          <button type="submit" class="btn btn-primary">إرسال الرابط</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div>English Path — منصة تعلم اللغة الإنجليزية</div>
+    <div class="credit">Programming &amp; Developed By <b>Mahmoud Gamal</b> · 01013091169</div>
+  </footer>
+
+  <script type="module" src="js/auth.js"></script>
+  <script>
+    // ربط الروابط الإضافية (switch-link) بنفس منطق تبديل التبويبات
+    document.querySelectorAll(".switch-to-register, .switch-to-login").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetId = link.dataset.target;
+        document.querySelectorAll(".auth-tabs button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.target === targetId);
+        });
+        document.querySelectorAll(".auth-form").forEach((f) => {
+          f.classList.toggle("active", f.id === targetId);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

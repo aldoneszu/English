@@ -1,0 +1,255 @@
+/* =========================================================
+   AUTH PAGE — صفحة الدخول / التسجيل
+   العنصر المميز: مسار المستويات (Level Path)
+   ========================================================= */
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- الجانب البصري: مسار المستويات ---------- */
+.auth-showcase {
+  position: relative;
+  padding: var(--space-7) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--panel-600);
+  overflow: hidden;
+}
+
+.showcase-heading .eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--teal-400);
+  letter-spacing: 1.5px;
+  display: inline-block;
+  margin-bottom: var(--space-3);
+}
+.showcase-heading h1 {
+  font-size: var(--text-hero);
+  max-width: 480px;
+}
+.showcase-heading p {
+  margin-top: var(--space-3);
+  color: var(--sand-300);
+  max-width: 440px;
+}
+
+/* مسار المستويات المتعرج */
+.level-path {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: var(--space-6) 0;
+  min-height: 260px;
+}
+
+.level-path svg.path-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.level-path .nodes {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  z-index: 2;
+}
+
+.level-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.level-node .dot {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-micro);
+  background: var(--panel-700);
+  border: 2px solid var(--panel-600);
+  color: var(--sand-500);
+  transition: all var(--duration-base) var(--ease-standard);
+}
+
+.level-node.done .dot {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  border-color: var(--gold-500);
+  color: #1A1206;
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.level-node.current .dot {
+  background: var(--ink-950);
+  border-color: var(--teal-400);
+  color: var(--teal-300);
+  box-shadow: var(--shadow-glow-teal);
+  animation: pulse-node 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-node {
+  0%, 100% { box-shadow: var(--shadow-glow-teal); }
+  50% { box-shadow: 0 0 0 1px rgba(69,208,184,0.4), 0 0 34px rgba(69,208,184,0.4); }
+}
+
+.level-node .label {
+  font-size: var(--text-micro);
+  color: var(--sand-300);
+  font-weight: 600;
+}
+.level-node.done .label { color: var(--gold-300); }
+.level-node.current .label { color: var(--teal-300); }
+
+.showcase-footnote {
+  color: var(--sand-500);
+  font-size: var(--text-small);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.showcase-footnote .live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--teal-400);
+  box-shadow: 0 0 8px var(--teal-400);
+  animation: blink 1.6s ease-in-out infinite;
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ---------- جانب النموذج ---------- */
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.auth-card .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.auth-card .brand .mark {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold-400), var(--teal-400));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-weight: 800; color: var(--ink-950);
+}
+.auth-card .brand .name { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+
+.auth-tabs {
+  display: flex;
+  background: var(--ink-900);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  gap: 4px;
+}
+.auth-tabs button {
+  flex: 1;
+  padding: 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--sand-500);
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+.auth-tabs button.active {
+  background: var(--panel-700);
+  color: var(--sand-100);
+}
+
+.auth-form { display: none; flex-direction: column; gap: var(--space-4); }
+.auth-form.active { display: flex; }
+
+.auth-form .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+.auth-form .switch-link {
+  text-align: center;
+  font-size: var(--text-small);
+  color: var(--sand-500);
+}
+.auth-form .switch-link a, .forgot-link {
+  color: var(--teal-400);
+  font-weight: 600;
+}
+
+.forgot-link { text-align: left; font-size: var(--text-micro); display: block; }
+
+.password-strength {
+  display: flex;
+  gap: 4px;
+  height: 4px;
+}
+.password-strength span {
+  flex: 1;
+  border-radius: var(--radius-pill);
+  background: var(--panel-600);
+  transition: background var(--duration-fast);
+}
+
+@media (max-width: 920px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-showcase { display: none; }
+}
+
+/* ---------- مودال نسيان كلمة المرور ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 18, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+.modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+.modal-box {
+  width: 100%;
+  max-width: 380px;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transform: translateY(12px);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+.modal-overlay.show .modal-box { transform: translateY(0); }
+
+.modal-box h3 { font-size: var(--text-h3); }
+.modal-box p { color: var(--sand-300); font-size: var(--text-small); }
+.modal-actions { display: flex; gap: var(--space-3); }
+.modal-actions button { flex: 1; }
+

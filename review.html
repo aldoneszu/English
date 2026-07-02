@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مراجعتي اليومية — English Path</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/lesson.css" />
+</head>
+<body data-page="app-simple">
+
+  <div class="lesson-shell">
+
+    <div class="lesson-topbar">
+      <a href="dashboard.html" class="exit-btn" title="خروج">✕</a>
+      <div class="lesson-progress-track"><div class="fill" id="progress-fill"></div></div>
+    </div>
+
+    <div id="review-loading" style="text-align:center; color: var(--sand-500); padding: var(--space-7) 0;">
+      جاري تحضير مراجعتك اليومية...
+    </div>
+
+    <!-- لا توجد كلمات مستحقة -->
+    <div class="glass-panel lesson-complete" id="review-empty" style="display:none;">
+      <div class="emoji">✨</div>
+      <h2>مفيش كلمات محتاجة مراجعة دلوقتي!</h2>
+      <p style="color: var(--sand-300);">كمّل درس جديد وهترجعلك كلماته هنا في الوقت المناسب للمراجعة.</p>
+      <a href="dashboard.html" class="btn btn-primary" style="margin-top: 12px;">العودة للوحة الرئيسية</a>
+    </div>
+
+    <div class="word-stage" id="review-stage" style="display:none;">
+      <div class="word-counter" id="review-count-badge"></div>
+      <div id="review-card-wrap" style="width:100%;"></div>
+    </div>
+
+    <div class="glass-panel lesson-complete" id="review-complete" style="display:none;">
+      <div class="emoji">🧠</div>
+      <h2>خلّصت مراجعة النهاردة!</h2>
+      <div class="xp-earned" id="review-xp-text">+0 XP</div>
+      <p style="color: var(--sand-300);">مخّك دلوقتي مثبّت الكلمات دي أكتر. ارجع بكرة لمراجعة جديدة.</p>
+      <a href="dashboard.html" class="btn btn-primary" style="margin-top: 12px;">العودة للوحة الرئيسية</a>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="credit">Programming &amp; Developed By <b>Mahmoud Gamal</b> · 01013091169</div>
+  </footer>
+
+  <script type="module" src="js/review.js"></script>
+</body>
+</html>

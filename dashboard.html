@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>لوحتي — English Path</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body data-page="app">
+
+  <div class="app-shell">
+
+    <!-- ============ الشريط الجانبي ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">EP</div>
+        <div class="name">English Path</div>
+      </div>
+
+      <nav>
+        <a href="dashboard.html" class="active"><span class="icon">🏠</span> الرئيسية</a>
+        <a href="review.html"><span class="icon">🧠</span> مراجعتي اليومية <span class="badges-summary-chip" data-review-due-chip style="margin-right:auto; display:none;">0</span></a>
+        <a href="#"><span class="icon">📚</span> المنهج</a>
+        <a href="#"><span class="icon">💬</span> المحادثة</a>
+        <a href="leaderboard.html"><span class="icon">🏆</span> المتصدرون</a>
+        <a href="#"><span class="icon">⚔️</span> التحديات</a>
+        <a href="#"><span class="icon">👥</span> المجتمع</a>
+        <a href="achievements.html"><span class="icon">🎖️</span> إنجازاتي <span class="badges-summary-chip" data-badges-unlocked style="margin-right:auto;">0/0</span></a>
+        <a href="#"><span class="icon">⚙️</span> الإعدادات</a>
+        <a href="admin.html" data-admin-link style="display:none;"><span class="icon">🛠️</span> لوحة الأدمن</a>
+      </nav>
+
+      <div class="streak-widget">
+        <div class="flame">🔥</div>
+        <div>
+          <div class="count"><span data-streak-count>0</span></div>
+          <div class="label">يوم متتالي</div>
+        </div>
+      </div>
+
+      <button class="btn btn-ghost" data-logout style="width: 100%;">تسجيل الخروج</button>
+    </aside>
+
+    <!-- ============ المحتوى الرئيسي ============ -->
+    <main class="main-content">
+
+      <div class="topbar">
+        <div class="greeting">
+          <h2>أهلًا، <span data-greeting-name>...</span> 👋</h2>
+          <p>يوم جديد يعني خطوة أقرب للاحتراف. يلا نبدأ!</p>
+        </div>
+        <div class="user-chip">
+          <div>
+            <div class="name" data-user-name>...</div>
+            <div class="country"><span data-user-country></span> <span data-user-username></span></div>
+          </div>
+          <div class="avatar-fallback" data-avatar>؟</div>
+          <div class="status-dot"></div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="glass-panel stat-card xp">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-value" data-stat-xp>0</div>
+          <div class="stat-label">XP</div>
+        </div>
+        <div class="glass-panel stat-card">
+          <div class="stat-icon">🪙</div>
+          <div class="stat-value" data-stat-coins>0</div>
+          <div class="stat-label">عملات</div>
+        </div>
+        <div class="glass-panel stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" data-stat-stars>0</div>
+          <div class="stat-label">نجوم</div>
+        </div>
+        <div class="glass-panel stat-card streak">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" data-stat-streak>0</div>
+          <div class="stat-label">أيام متتالية</div>
+        </div>
+        <div class="glass-panel stat-card rank">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" data-stat-rank>—</div>
+          <div class="stat-label">الترتيب العالمي</div>
+        </div>
+      </div>
+
+      <!-- مسار المستويات -->
+      <div class="glass-panel dashboard-path-card">
+        <div class="card-head">
+          <h3>مسارك نحو الاحتراف</h3>
+          <span class="progress-pct" data-overall-progress>0%</span>
+        </div>
+        <div class="level-path" style="min-height: 140px;">
+          <div class="nodes" data-level-path>
+            <!-- تُملأ ديناميكيًا من dashboard.js -->
+          </div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <!-- الوحدات الحالية -->
+        <div>
+          <h3 class="panel-title">تابع من حيث توقفت</h3>
+
+          <div class="glass-panel unit-card">
+            <div class="unit-icon">👋</div>
+            <div class="unit-info">
+              <h4>Unit 1 — Greetings & Introducing Yourself</h4>
+              <p>Vocabulary · Pronunciation · Speaking</p>
+              <div class="unit-progress-bar"><span data-unit1-progress style="width: 0%;"></span></div>
+            </div>
+            <a href="lesson.html?levelId=PreA1&unitId=unit1&lessonId=lesson1" class="btn btn-primary">ابدأ الدرس</a>
+          </div>
+
+          <div class="glass-panel unit-card">
+            <div class="unit-icon">📝</div>
+            <div class="unit-info">
+              <h4>اختبار Unit 1</h4>
+              <p>اختبر نفسك بعد إنهاء الدرس</p>
+              <div class="unit-progress-bar"><span style="width: 0%;"></span></div>
+            </div>
+            <a href="quiz.html?quizId=quiz_unit1" class="btn btn-ghost">ابدأ الاختبار</a>
+          </div>
+
+          <div class="glass-panel unit-card">
+            <div class="unit-icon">🔒</div>
+            <div class="unit-info">
+              <h4>Unit 2 — قريبًا</h4>
+              <p>سيتم إضافتها في المرحلة القادمة من تطوير المنهج</p>
+              <div class="unit-progress-bar"><span style="width: 0%;"></span></div>
+            </div>
+            <button class="btn btn-ghost" disabled>مغلق</button>
+          </div>
+        </div>
+
+        <!-- الشريط الجانبي: متصدرون + إحصائيات إضافية -->
+        <div>
+          <div class="glass-panel side-panel">
+            <h3 class="panel-title" style="font-size: var(--text-body); margin-bottom: var(--space-3);">🎯 مهام اليوم</h3>
+            <div id="daily-missions-list"></div>
+          </div>
+
+          <div class="glass-panel side-panel">
+            <h3 class="panel-title" style="font-size: var(--text-body); margin-bottom: var(--space-3);">📅 مهام الأسبوع</h3>
+            <div id="weekly-missions-list"></div>
+          </div>
+
+          <div class="glass-panel wheel-widget">
+            <div class="wheel-emoji">🎡</div>
+            <p>لفة مجانية كل يوم — جرّب حظك!</p>
+            <button id="spin-wheel-btn" class="btn btn-primary">لف العجلة 🎡</button>
+          </div>
+
+          <div class="glass-panel side-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-3);">
+              <h3 class="panel-title" style="font-size: var(--text-body); margin-bottom: 0;">أفضل هذا الأسبوع</h3>
+              <a href="leaderboard.html" style="font-size: var(--text-micro); color: var(--teal-400); font-weight: 700;">عرض الكل ←</a>
+            </div>
+            <div id="weekly-top3">
+              <p style="color:var(--sand-500); font-size:var(--text-small);">جاري التحميل...</p>
+            </div>
+          </div>
+
+          <div class="glass-panel side-panel">
+            <h3 class="panel-title" style="font-size: var(--text-body); margin-bottom: var(--space-3);">إحصائياتي</h3>
+            <div class="leaderboard-mini-row"><span class="name">📘 دروس مكتملة</span><span class="xp" data-stat-lessons>0</span></div>
+            <div class="leaderboard-mini-row"><span class="name">🔤 كلمات محفوظة</span><span class="xp" data-stat-words>0</span></div>
+            <div class="leaderboard-mini-row"><span class="name">💬 محادثات</span><span class="xp" data-stat-conversations>0</span></div>
+            <div class="leaderboard-mini-row"><span class="name">📝 اختبارات</span><span class="xp" data-stat-tests>0</span></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="credit">Programming &amp; Developed By <b>Mahmoud Gamal</b> · 01013091169</div>
+  </footer>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

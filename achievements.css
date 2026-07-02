@@ -1,0 +1,52 @@
+/* =========================================================
+   ACHIEVEMENTS — صفحة الإنجازات
+   ========================================================= */
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.badge-card {
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  opacity: 0.4;
+  filter: grayscale(1);
+  transition: all var(--duration-base) var(--ease-standard);
+}
+
+.badge-card.unlocked {
+  opacity: 1;
+  filter: none;
+  border-color: rgba(212,162,76,0.35);
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.badge-card .badge-icon { font-size: 2.6rem; }
+.badge-card .badge-title { font-weight: 700; font-size: var(--text-body); }
+.badge-card .badge-desc { font-size: var(--text-micro); color: var(--sand-500); }
+.badge-card .badge-status {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+}
+.badge-card.unlocked .badge-status { color: var(--gold-400); }
+.badge-card:not(.unlocked) .badge-status { color: var(--sand-500); }
+
+.achievements-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+.achievements-header h1 { font-size: var(--text-h1); }
+.achievements-header .summary {
+  font-family: var(--font-mono);
+  color: var(--gold-400);
+  font-weight: 700;
+}

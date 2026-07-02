@@ -1,0 +1,77 @@
+/* =========================================================
+   DESIGN TOKENS — منصة تعلم الإنجليزية
+   لا تُعدَّل هذه القيم إلا بقرار تصميم واحد وواعٍ.
+   كل الصفحات القادمة يجب أن تستخدم هذه المتغيرات فقط.
+   ========================================================= */
+
+:root {
+  /* --- الألوان --- */
+  --ink-950: #0B1120;   /* الخلفية الأساسية */
+  --ink-900: #101828;   /* خلفية ثانوية */
+  --panel-800: #16213A; /* بطاقات */
+  --panel-700: #1E2A47; /* بطاقات مرفوعة / hover */
+  --panel-600: #263455; /* حدود فاتحة على البطاقات */
+
+  --gold-500: #D4A24C;  /* الإتقان / الإنجاز / CTA أساسي */
+  --gold-400: #E2B76B;
+  --gold-300: #F0CE8F;
+
+  --teal-400: #45D0B8;  /* تقدم / أونلاين / نجاح */
+  --teal-300: #6EDFC9;
+
+  --coral-500: #E8604C; /* streak / تنبيه / خطأ */
+  --coral-400: #F17E6C;
+
+  --sand-100: #F4EFE4;  /* النص الأساسي الفاتح */
+  --sand-300: #C9C2B2;  /* نص ثانوي */
+  --sand-500: #8B8676;  /* نص باهت جدًا */
+
+  /* --- الخطوط --- */
+  --font-display: 'Cairo', 'Tajawal', sans-serif;         /* العناوين */
+  --font-body: 'IBM Plex Sans Arabic', 'Cairo', sans-serif; /* النصوص */
+  --font-mono: 'JetBrains Mono', monospace;                 /* الأرقام والإحصائيات */
+
+  /* --- التدرج الهرمي للنص --- */
+  --text-hero: 2.75rem;
+  --text-h1: 2.1rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.15rem;
+  --text-body: 1rem;
+  --text-small: 0.85rem;
+  --text-micro: 0.72rem;
+
+  /* --- المسافات --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* --- الانحناءات والظلال --- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 24px rgba(0,0,0,0.28);
+  --shadow-glow-gold: 0 0 0 1px rgba(212,162,76,0.4), 0 0 24px rgba(212,162,76,0.25);
+  --shadow-glow-teal: 0 0 0 1px rgba(69,208,184,0.4), 0 0 24px rgba(69,208,184,0.2);
+
+  /* --- الحركة --- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

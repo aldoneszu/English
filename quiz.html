@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>اختبار الوحدة — English Path</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/lesson.css" />
+<link rel="stylesheet" href="css/quiz.css" />
+</head>
+<body data-page="app-simple">
+
+  <div class="lesson-shell">
+
+    <div class="lesson-topbar">
+      <a href="dashboard.html" class="exit-btn" title="خروج">✕</a>
+      <div class="lesson-progress-track"><div class="fill" id="progress-fill"></div></div>
+      <div class="quiz-timer" id="quiz-timer">--:--</div>
+    </div>
+
+    <div id="quiz-stage">
+      <div class="glass-panel quiz-question-card">
+        <p style="color: var(--sand-300);">جاري تحميل الاختبار...</p>
+      </div>
+    </div>
+
+    <div class="glass-panel quiz-results" id="quiz-results" style="display: none;"></div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="credit">Programming &amp; Developed By <b>Mahmoud Gamal</b> · 01013091169</div>
+  </footer>
+
+  <script type="module" src="js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الدرس — English Path</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/lesson.css" />
+</head>
+<body data-page="app-simple">
+
+  <div class="lesson-shell">
+
+    <div class="lesson-topbar">
+      <a href="dashboard.html" class="exit-btn" title="خروج">✕</a>
+      <div class="lesson-progress-track"><div class="fill" id="progress-fill"></div></div>
+      <div class="lesson-hearts">❤️❤️❤️</div>
+    </div>
+
+    <!-- شرح الدرس قبل البدء -->
+    <div class="glass-panel lesson-intro" id="lesson-intro">
+      <h2 id="lesson-title">جاري التحميل...</h2>
+      <p class="explanation" id="lesson-explanation"></p>
+      <div id="lesson-examples"></div>
+      <button class="btn btn-primary" id="start-lesson-btn" style="width: 100%; margin-top: 20px;">ابدأ الدرس</button>
+    </div>
+
+    <!-- مسرح عرض الكلمات -->
+    <div class="word-stage" id="word-stage" style="display: none;"></div>
+
+    <!-- شاشة النهاية -->
+    <div class="glass-panel lesson-complete" id="lesson-complete" style="display: none;">
+      <div class="emoji">🎉</div>
+      <h2>أحسنت! أنهيت الدرس</h2>
+      <div class="xp-earned" id="xp-earned-text">+0 XP</div>
+      <p style="color: var(--sand-300);">تم حفظ تقدمك، وهتلاقي الكلمات الصعبة بترجعلك تلقائيًا في المراجعات الجاية.</p>
+      <a href="dashboard.html" class="btn btn-primary" style="margin-top: 12px;">العودة للوحة الرئيسية</a>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="credit">Programming &amp; Developed By <b>Mahmoud Gamal</b> · 01013091169</div>
+  </footer>
+
+  <script type="module" src="js/lesson.js"></script>
+</body>
+</html>
